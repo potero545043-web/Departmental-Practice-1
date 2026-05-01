@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BookController;
-use App\Http\Controllers\BorrowController;
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\MemberController;
-use App\Http\Controllers\PenaltyController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\RiceProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,9 +23,8 @@ Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->na
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('books', BookController::class)->except(['show']);
-    Route::resource('members', MemberController::class)->except(['show']);
-    Route::resource('borrows', BorrowController::class)->only(['index', 'create', 'store', 'edit', 'update']);
-    Route::get('penalties', [PenaltyController::class, 'index'])->name('penalties.index');
-    Route::patch('penalties/{penalty}', [PenaltyController::class, 'update'])->name('penalties.update');
+    Route::resource('rice-products', RiceProductController::class)->except(['show']);
+    Route::resource('customers', CustomerController::class)->except(['show']);
+    Route::resource('orders', OrderController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('payments', PaymentController::class)->only(['index', 'create', 'store', 'update']);
 });

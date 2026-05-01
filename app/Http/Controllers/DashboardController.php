@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Book;
-use App\Models\BorrowTransaction;
-use App\Models\Member;
-use App\Models\Penalty;
+use App\Models\Customer;
+use App\Models\Order;
+use App\Models\Payment;
+use App\Models\RiceProduct;
 
 class DashboardController extends Controller
 {
     public function index()
     {
         return view('dashboard', [
-            'books' => Book::count(),
-            'members' => Member::count(),
-            'borrows' => BorrowTransaction::count(),
-            'penalties' => Penalty::count(),
+            'riceProducts' => RiceProduct::count(),
+            'customers' => Customer::count(),
+            'orders' => Order::count(),
+            'payments' => Payment::count(),
         ]);
     }
 }
